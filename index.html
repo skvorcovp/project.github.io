@@ -17,29 +17,39 @@
             background-position: center;
             background-repeat: no-repeat;
             overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         #game-container {
-            width: 1050px;
-            background: rgba(255, 255, 255, 0.92);
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(5px);
             border-radius: 20px;
             padding: 25px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
             display: grid;
-            grid-template-columns: 1fr 280px;
+            grid-template-columns: 1fr 300px;
             gap: 25px;
+            box-sizing: border-box;
+        }
+
+        .board-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: #dfe6e9;
+            padding: 15px;
+            border-radius: 12px;
             box-sizing: border-box;
         }
 
         #board {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(7, minmax(110px, 1fr));
+            gap: 12px;
             position: relative;
-            background: #dfe6e9;
-            padding: 15px;
-            border-radius: 12px;
+            box-sizing: border-box;
         }
 
         .tile {
@@ -49,33 +59,38 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 8px;
-            min-height: 90px;
+            padding: 10px;
+            min-height: 105px;
             box-sizing: border-box;
             font-size: 11px;
             font-weight: bold;
             color: #2d3436;
             position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
         }
 
-        .tile-num { font-size: 10px; color: #636e72; }
+        .tile-num { font-size: 10px; color: #636e72; margin-bottom: 5px; }
         
-        .tile.start { background: #0984e3; color: white; }
-        .tile.finish { background: #2ecc71; color: white; }
-        .tile.chance { background: #fdcb6e; color: #2d3436; }
-        .tile.quiz { background: #00cec9; color: #2d3436; }
-        .tile.operator { background: #9b59b6; color: white; }
+        .tile.start { background: #0984e3; color: white; border-color: #025aa5; }
+        .tile.finish { background: #2ecc71; color: white; border-color: #27ae60; }
+        .tile.chance { background: #fdcb6e; color: #2d3436; border-color: #f39c12; }
+        .tile.operator { background: #9b59b6; color: white; border-color: #8e44ad; }
+
+        .tile.cat-безопасность { background: #ff4757; color: white; border-color: #ee5253; }
+        .tile.cat-правила_карты { background: #00cec9; color: #2d3436; border-color: #16a085; }
+        .tile.cat-кибергигиена { background: #2f3640; color: white; border-color: #212529; }
 
         #player {
-            width: 50px;
-            height: 50px;
-            background: rgba(225, 112, 85, 0.15);
-            border: 4px solid #e17055;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 242, 0, 0.3);
+            border: 4px solid #f1c40f;
             border-radius: 50%;
             position: absolute;
             transition: all 0.4s ease-in-out;
             z-index: 10;
-            box-shadow: 0 0 15px rgba(225, 112, 85, 0.6);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.9);
             pointer-events: none;
         }
 
@@ -86,7 +101,7 @@
             border: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            height: fit-content;
         }
 
         .balance-box {
@@ -98,6 +113,7 @@
             padding: 15px;
             border-radius: 10px;
             border-left: 5px solid #0984e3;
+            margin-bottom: 20px;
         }
 
         #dice-btn {
@@ -120,7 +136,7 @@
             margin-top: 15px;
             font-size: 13px;
             color: #2d3436;
-            height: 180px;
+            height: 250px;
             overflow-y: auto;
             border-top: 1px solid #edf2f7;
             padding-top: 10px;
@@ -144,37 +160,28 @@
         #start-modal { display: block; width: 500px; text-align: left; }
         #event-modal, #operator-modal, #quiz-modal { display: none; }
 
-        .chat-box {
+        .chat-box, .quiz-box {
             background: #f5f6fa;
             border-radius: 8px;
             padding: 12px;
             margin: 15px 0;
             text-align: left;
             font-size: 14px;
-            border-left: 4px solid #9b59b6;
-        }
-
-        .quiz-box {
-            background: #f5f6fa;
-            border-radius: 8px;
-            padding: 12px;
-            margin: 15px 0;
-            text-align: left;
-            font-size: 14px;
-            border-left: 4px solid #00cec9;
+            border-left: 4px solid #0984e3;
         }
 
         .modal-btn {
             background: #0984e3;
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 11px 20px;
             border-radius: 6px;
             margin-top: 10px;
             cursor: pointer;
             font-weight: bold;
             width: 100%;
             text-align: left;
+            transition: 0.2s;
         }
         .modal-btn:hover { background: #074b83; }
         
@@ -182,7 +189,7 @@
             background: #2ecc71;
             color: white;
             border: none;
-            padding: 12px 30px;
+            padding: 14px 30px;
             font-size: 16px;
             border-radius: 8px;
             cursor: pointer;
@@ -207,22 +214,14 @@
         ol { padding-left: 20px; margin: 10px 0; font-size: 14px; color: #2d3436; }
         li { margin-bottom: 8px; line-height: 1.4; }
 
-        @media screen and (max-width: 768px) {
-            body { align-items: flex-start; overflow-y: auto; padding: 10px; }
-            #game-container { width: 100%; grid-template-columns: 1fr; padding: 12px; gap: 15px; border-radius: 12px; }
-            #ui { grid-row: 1; padding: 12px; }
-            .balance-box { font-size: 18px; padding: 8px; }
-            #dice-result { font-size: 32px !important; margin-bottom: 4px !important; }
-            #dice-btn { padding: 10px; font-size: 14px; }
-            #log { height: 90px; margin-top: 10px; }
-            #board { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
-            .tile { min-height: 75px; padding: 6px; font-size: 11px; }
-            #player { width: 35px; height: 35px; border-width: 3px; }
-            #event-modal, #operator-modal, #start-modal, #quiz-modal { width: 95%; padding: 15px; border-radius: 12px; }
-            #start-modal { text-align: left; }
-            #start-modal h2, #operator-modal h2, #quiz-modal h2 { font-size: 18px; }
-            .alert-box, .chat-box, .quiz-box, ol { font-size: 12px; }
-            .modal-btn { padding: 8px 12px; font-size: 12px; }
+        @media screen and (max-width: 900px) {
+            body { align-items: flex-start; padding: 10px; }
+            #game-container { grid-template-columns: 1fr; padding: 15px; gap: 15px; }
+            #ui { order: -1; }
+            #board { grid-template-columns: repeat(2, 1fr); }
+            .tile { min-height: 90px; font-size: 11px; }
+            #event-modal, #operator-modal, #start-modal, #quiz-modal { width: 95%; padding: 15px; }
+            #log { height: 120px; }
         }
     </style>
 </head>
@@ -231,33 +230,34 @@
 <audio id="step-sound" src="step.mp3" preload="auto"></audio>
 
 <div id="start-modal">
-    <h2 style="color: #0984e3; margin-top: 0; text-align: center;">🎯 Правила и инструкция игры</h2>
+    <h2 style="color: #0984e3; margin-top: 0; text-align: center;">🎯 FinRoute Pro: Финансовая безопасность</h2>
     <p style="font-size: 14px; color: #2d3436; line-height: 1.5; margin-bottom: 10px;">
-        Ваша цель — успешно пройти финансовый маршрут из 25 клеток и сохранить капитал.
+        Ваша цель — успешно пройти финансовый маршрут из <b>35 клеток</b>, научиться правильно использовать подростковую банковскую карту и защитить свои деньги.
     </p>
     <div class="alert-box">
-        Критическое условие: Ваш баланс не должен упасть до 1000 рублей или ниже. Если это произойдет — игра тут же завершится проигрышем!
+        Критическое условие: Ваш баланс не должен упасть до 1000 рублей или ниже. Если это произойдет — аккаунт заблокируют мошенники, и игра завершится!
     </div>
-    <h3 style="margin: 10px 0 5px 0; font-size: 15px; color: #2d3436;">🎮 Как играть (Инструкция):</h3>
+    <h3 style="margin: 10px 0 5px 0; font-size: 15px; color: #2d3436;">🎮 Инструкция:</h3>
     <ol>
-        <li>Нажмите зеленую кнопку <b>«Начать игру»</b> внизу этого окна, чтобы открыть карту.</li>
-        <li>В блоке управления нажмите синюю кнопку <b>«Бросить кубик»</b>.</li>
-        <li>Фишка автоматически сделает ход (выпадает от 1 до 6 шагов).</li>
-        <li>При попадании на клетки <b>«Вход в чат»</b> или <b>«Интерактивный вопрос»</b> внимательно читайте текст и нажимайте на один из вариантов ответа. За правильный выбор баланс пополняется, за ошибку — списывается.</li>
-        <li>После каждого события нажимайте кнопку закрытия модального окна, чтобы продолжить и снова бросить кубик.</li>
+        <li>Нажмите кнопку <b>«Начать игру»</b> ниже.</li>
+        <li>В блоке управления нажмите <b>«Бросить кубик»</b>.</li>
+        <li>При попадании на клетки категорий внимательно читайте вопрос и выбирайте безопасный ответ. Правильный выбор дает небольшой кэшбэк, а ошибка — стоит очень дорого!</li>
     </ol>
     <button class="start-btn" onclick="startGame()">Начать игру</button>
 </div>
 
 <div id="game-container">
-    <div id="board">
-        <div id="player"></div>
+    <div class="board-wrapper">
+        <div id="board">
+            <div id="player"></div>
+        </div>
     </div>
+    
     <div id="ui">
         <div class="balance-box">
             Баланс карты:<br><span id="balance">1500</span> ₽
         </div>
-        <div style="text-align: center; margin: 15px 0;">
+        <div style="text-align: center; margin-bottom: 15px;">
             <div id="dice-result" style="font-size: 46px; margin-bottom: 8px;">🎲</div>
             <button id="dice-btn" onclick="rollDice()" disabled>Бросить кубик</button>
         </div>
@@ -273,138 +273,110 @@
 
 <div id="operator-modal">
     <h2 style="color: #9b59b6; margin-top:0;">☎️ Вход в Поддержку Банка</h2>
-    <p style="font-size: 13px; color: #7f8c8d;">Экстренный чат от клиента!</p>
+    <p style="font-size: 13px; color: #7f8c8d;">Помоги другому подростку разобраться с проблемой!</p>
     <div id="op-client" style="font-weight: bold; text-align: left;"></div>
     <div id="op-question" class="chat-box"></div>
     <div id="op-answers"></div>
 </div>
 
 <div id="quiz-modal">
-    <h2 id="quiz-title-text" style="color: #00cec9; margin-top:0;">🧠 Интерактивный вопрос</h2>
+    <h2 id="quiz-title-text" style="color: #00cec9; margin-top:0;">🧠 Проверка знаний</h2>
     <p id="quiz-category" style="font-size: 13px; color: #7f8c8d; font-weight: bold; text-transform: uppercase;"></p>
     <div id="quiz-question" class="quiz-box"></div>
     <div id="quiz-answers"></div>
 </div>
 
 <script>
+    // Инициализация баланса как числа, чтобы избежать ошибки undefined
     let balance = 1500;
     let currentPos = 0;
-    const tilesCount = 25;
+    const tilesCount = 35; 
+    let boardData = [];
 
-    const boardData = [
-        { title: "Старт", type: "start" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Карта Шанс", type: "chance" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Карта Шанс", type: "chance" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Карта Шанс", type: "chance" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Вопрос викторины", type: "quiz" },
-        { title: "Вход в чат", type: "operator" },
-        { title: "Финиш", type: "finish" }
-    ];
-
+    // Балансировка: Шансы теперь чаще отнимают деньги, чем дают
     const chanceCards = [
-        { title: "Секретный код", text: "Никому не сказал СМС-код из банка. Бонус за бдительность.", money: 300 },
-        { title: "Телефонный скам", text: "Поверил 'Службе безопасности' и продиктовал данные. Потеря средств.", money: -400 }
+        { title: "Кэшбэк", text: "Банк начислил кэшбэк за покупку школьных принадлежностей.", value: 50 },
+        { title: "Подписка", text: "Списались деньги за забытую пробную подписку на музыку, которую ты не отключил.", value: -300 },
+        { title: "Утеря карты", text: "Ты потерял карту и пришлось платить банку за досрочный перевыпуск.", value: -200 },
+        { title: "Случайный перевод", text: "Ошибся цифрой в номере телефона и перевел деньги незнакомцу.", value: -150 }
     ];
 
+    // Единый ключ "value" для всех финансовых операций
     const operatorQuestions = [
         {
-            client: "Максим, 14 лет",
-            text: "Привет! Чувак просит скинуть только три цифры с задней стороны карты для покупки скина. Саму карту фоткать не надо. Так безопасно?",
+            client: "Тимур, 14 лет",
+            text: "Привет! Знакомый просит скинуть только три цифры с задней стороны карты для покупки скина в игре. Саму карту фоткать не надо. Так безопасно?",
             options: [
-                { text: "Ни в коем случае! Три цифры (CVV) нельзя говорить никому, это ключ к твоим деньгам.", correct: true, penalty: 300 },
-                { text: "Да, без номера карты он ничего сделать не сможет.", correct: false, penalty: -250 }
+                { text: "Ни в коем случае! Три цифры (CVV/CVC) нельзя говорить никому, это ключ к списанию денег без твоего ведома.", correct: true, value: 50 },
+                { text: "Да, без номера карты на лицевой стороне он всё равно ничего сделать не сможет.", correct: false, value: -300 }
             ]
         },
         {
             client: "Алина, 13 лет",
-            text: "Здравствуйте! Я потеряла карту на улице полчаса назад. Что мне делать? Бежать искать?",
+            text: "Здравствуйте! Я потеряла карту на улице полчаса назад. Что мне делать? Бежать искать её по дворам?",
             options: [
-                { text: "Срочно зайди в приложение банка и заблокируй её, чтобы никто не успел потратить деньги.", correct: true, penalty: 300 },
-                { text: "Подожди до вечера, вдруг кто-то найдет и вернет.", correct: false, penalty: -200 }
+                { text: "Срочно зайди в приложение банка (или попроси родителей) и заблокируй её, чтобы никто не успел воспользоваться бесконтактной оплатой.", correct: true, value: 50 },
+                { text: "Подожди до вечера, вдруг кто-то найдет и вернет её, а блокировать — это долго.", correct: false, value: -250 }
             ]
         },
         {
             client: "Артем, 15 лет",
-            text: "Мне в телеграме предложили заработать: я должен принять на свою карту 5000 рублей от незнакомца, а потом перевести 4500 на другой номер. 500 рублей оставляю себе! Соглашаться?",
+            text: "Мне в телеграме предложили легкий заработок: я должен принять на свою карту 5000 рублей от незнакомца, а потом перевести 4500 на другой номер. 500 рублей оставляю себе! Соглашаться?",
             options: [
-                { text: "Нет, это схема дропперов. Тебя втянут в отмывание украденных денег, и банк заблокирует все счета.", correct: true, penalty: 300 },
-                { text: "Отличный легкий заработок, 500 рублей на дороге не валяются.", correct: false, penalty: -300 }
+                { text: "Нет, это схема соучастия в мошенничестве (дропперство). Твою карту заблокируют навсегда по закону, и ты попадешь в черный список банков.", correct: true, value: 100 },
+                { text: "Отличный способ подзаработать на карманные расходы, ведь ты сам никого не обманываешь.", correct: false, value: -400 }
             ]
         }
     ];
 
-    // РАЗНООБРАЗНАЯ БАЗА ВОПРОСОВ (Право, Экономика, Общество, Финансовая безопасность, Логика)
     const quizQuestions = [
         {
-            category: "Право",
-            text: "С какого возраста в соответствии с ТК РФ по общему правилу (без согласия родителей) допускается заключение трудового договора?",
+            category: "правила_карты",
+            text: "С какого возраста подросток в РФ может оформить личную дебетовую карту (уже не привязанную к счету родителя), но с согласия родителей?",
             options: [
-                { text: "С 14 лет", correct: false, money: -100 },
-                { text: "С 16 лет", correct: true, money: 200 },
-                { text: "С 18 лет", correct: false, money: -100 }
+                { text: "С 14 лет (после получения паспорта)", correct: true, value: 50 },
+                { text: "С 10 лет", correct: false, value: -150 },
+                { text: "Только при наступлении совершеннолетия в 18 лет", correct: false, value: -200 }
             ]
         },
         {
-            category: "Финансовая безопасность",
-            text: "Какая аббревиатура обозначает трехзначный код проверки подлинности вашей карты, расположенный на её обратной стороне?",
+            category: "безопасность",
+            text: "Вы получили СМС с незнакомого номера: 'Ваша банковская карта заблокирована. Для восстановления доступа срочно перейдите по ссылке fast-secure-bank.ru'. Ваши действия?",
             options: [
-                { text: "PIN", correct: false, money: -100 },
-                { text: "CVV / CVC", correct: true, money: 250 },
-                { text: "SWIFT", correct: false, money: -150 }
+                { text: "Проигнорировать сообщение и проверить статус карты в официальном приложении банка", correct: true, value: 50 },
+                { text: "Перейти по ссылке, чтобы побыстрее разблокировать счет, пока родители не узнали", correct: false, value: -350 }
             ]
         },
         {
-            category: "Обществоведение",
-            text: "Какая сфера общественной жизни включает в себя отношения по поводу государственной власти, партий и государственного управления?",
+            category: "кибергигиена",
+            text: "Вы покупаете игровую валюту на сайте. На что нужно обратить внимание перед вводом данных своей карты на странице оплаты?",
             options: [
-                { text: "Социальная", correct: false, money: -100 },
-                { text: "Политическая", correct: true, money: 200 },
-                { text: "Духовная", correct: false, money: -100 }
+                { text: "На адресную строку браузера: там должен быть значок замочка (https) и правильное имя сайта без лишних букв", correct: true, value: 50 },
+                { text: "На дизайн страницы: если она выглядит красиво и современно, значит сайту можно доверять", correct: false, value: -250 }
             ]
         },
         {
-            category: "Экономика",
-            text: "Как называют ежегодный план сборов доходов и распределения расходов государства?",
+            category: "безопасность",
+            text: "К вам в торговом центре подошел незнакомец и попросил снять для него наличные с вашей карты, а он взамен переведет вам деньги на телефон. Стоит ли соглашаться?",
             options: [
-                { text: "Государственный бюджет", correct: true, money: 200 },
-                { text: "Налоговая декларация", correct: false, money: -100 },
-                { text: "Бухгалтерский баланс", correct: false, money: -100 }
+                { text: "Нет, эти деньги на его счету могут быть украдены, а вы станете соучастником обналичивания преступных доходов", correct: true, value: 100 },
+                { text: "Да, это обычная взаимовыручка, никакой опасности для вашего баланса тут нет", correct: false, value: -300 }
             ]
         },
         {
-            category: "Потребление и Логика",
-            text: "Что из перечисленного является наиболее экономически грамотным действием при наличии лишних карманных денег?",
+            category: "правила_карты",
+            text: "Что такое ПИН-код от вашей карты и как правильно его хранить?",
             options: [
-                { text: "Положить на накопительный счет под процент", correct: true, money: 250 },
-                { text: "Хранить наличными в ящике стола", correct: false, money: -100 },
-                { text: "Потратить на внутриигровую валюту в надежде на подорожание аккаунта", correct: false, money: -200 }
+                { text: "Это секретный цифровой пароль для банкоматов и терминалов; его нужно запомнить и никогда не записывать на самой карте", correct: true, value: 50 },
+                { text: "Это номер, написанный на лицевой стороне карты; его можно хранить в заметках телефона без пароля", correct: false, value: -200 }
             ]
         },
         {
-            category: "Право и Финансы",
-            text: "Какая организация обладает исключительным правом осуществлять эмиссию (выпуск) наличных денег в нашей стране?",
+            category: "кибергигиена",
+            text: "Вам в соцсетях пишет лучший друг со срочной просьбой: 'Привет, скинь фотку своей карты с двух сторон, мне не хватает на покупку, завтра верну'. Как поступить?",
             options: [
-                { text: "Министерство финансов", correct: false, money: -150 },
-                { text: "Центральный банк (Банк России)", correct: true, money: 300 },
-                { text: "Сбербанк", correct: false, money: -100 }
+                { text: "Связаться с другом по другому каналу (позвонить) — скорее всего, его аккаунт взломали мошенники", correct: true, value: 50 },
+                { text: "Быстро сфотографировать и отправить, ведь друзьям нужно помогать в беде", correct: false, value: -350 }
             ]
         }
     ];
@@ -417,16 +389,68 @@
     const logDiv = document.getElementById('log');
     const stepSound = document.getElementById('step-sound');
 
+    function shuffleArray(array) {
+        let shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+
+    function generateRandomBoard() {
+        boardData = [];
+        boardData.push({ title: "Старт", type: "start" });
+        
+        for (let i = 1; i < tilesCount - 1; i++) {
+            let lastType = boardData[boardData.length - 1].type;
+            let availableTypes = [];
+
+            if (lastType === "quiz") {
+                availableTypes = ["operator", "operator", "chance"]; 
+            } else if (lastType === "operator") {
+                availableTypes = ["quiz", "quiz", "chance"];
+            } else {
+                availableTypes = ["quiz", "quiz", "operator", "operator"];
+            }
+
+            let randomType = availableTypes[Math.floor(Math.random() * availableTypes.length)];
+
+            if (randomType === "quiz") {
+                const randomQuiz = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
+                let formattedTitle = randomQuiz.category.replace('_', ' ').toUpperCase();
+                boardData.push({ 
+                    title: formattedTitle, 
+                    type: "quiz",
+                    category: randomQuiz.category 
+                });
+            } else if (randomType === "operator") {
+                boardData.push({ title: "ПОДДЕРЖКА БАНКА", type: "operator" });
+            } else {
+                boardData.push({ title: "КАРТА ШАНС", type: "chance" });
+            }
+        }
+
+        boardData.push({ title: "Финиш", type: "finish" });
+    }
+
     function createBoard() {
+        boardDiv.innerHTML = '<div id="player"></div>';
+        
         boardData.forEach((data, index) => {
             const tile = document.createElement('div');
-            tile.className = `tile ${data.type}`;
-            tile.innerHTML = `<span class="tile-num">Клетка ${index + 1}</span><div>${data.title}</div>`;
+            if (data.type === "quiz") {
+                tile.className = `tile cat-${data.category}`;
+            } else {
+                tile.className = `tile ${data.type}`;
+            }
+            
+            tile.innerHTML = `<span class="tile-num">№ ${index + 1}</span><div style="flex-grow:1; display:flex; align-items:center; justify-content:center; text-align:center;">${data.title}</div>`;
             tile.id = `tile-${index}`;
             boardDiv.appendChild(tile);
         });
+        
         setTimeout(() => movePlayer(0), 100);
-        window.addEventListener('resize', () => movePlayer(currentPos));
     }
 
     function startGame() {
@@ -436,21 +460,24 @@
 
     function playStepSound() {
         stepSound.currentTime = 0;
-        stepSound.play().catch(e => console.log("Ошибка звука:", e));
+        stepSound.play().catch(e => console.log("Звук не загружен"));
     }
 
     function movePlayer(index) {
         const targetTile = document.getElementById(`tile-${index}`);
+        const playerElement = document.getElementById('player');
+        if (!targetTile || !playerElement) return;
+        
         const tileWidth = targetTile.offsetWidth;
         const tileHeight = targetTile.offsetHeight;
-        const playerWidth = playerDiv.offsetWidth;
-        const playerHeight = playerDiv.offsetHeight;
+        const playerWidth = playerElement.offsetWidth;
+        const playerHeight = playerElement.offsetHeight;
 
         const leftPos = targetTile.offsetLeft + (tileWidth / 2) - (playerWidth / 2);
         const topPos = targetTile.offsetTop + (tileHeight / 2) - (playerHeight / 2);
 
-        playerDiv.style.left = leftPos + 'px';
-        playerDiv.style.top = topPos + 'px';
+        playerElement.style.left = leftPos + 'px';
+        playerElement.style.top = topPos + 'px';
     }
 
     function rollDice() {
@@ -465,7 +492,6 @@
             
             movePlayer(currentPos);
             playStepSound();
-            
             steps++;
 
             if (steps >= roll || currentPos === tilesCount - 1) {
@@ -473,6 +499,10 @@
                 handleLanding(currentPos);
             }
         }, 400);
+    }
+
+    function formatAmount(val) {
+        return (val > 0 ? '+' : '') + val + ' ₽';
     }
 
     function handleLanding(index) {
@@ -486,8 +516,8 @@
         }
 
         if (data.type === "finish") {
-            document.getElementById('modal-title').innerText = "🏁 Финиш!";
-            document.getElementById('modal-text').innerText = "Поздравляем! Финансовый месяц успешно закрыт.";
+            document.getElementById('modal-title').innerText = "🏁 Маршрут пройден!";
+            document.getElementById('modal-text').innerText = "Отлично! Ты успешно защитил свою карту и завершил обучение.";
             document.getElementById('event-modal').style.display = 'block';
             return;
         }
@@ -505,14 +535,17 @@
         if (data.type === "chance") {
             const randomIndex = Math.floor(Math.random() * chanceCards.length);
             const card = chanceCards[randomIndex];
-            balance += card.money;
+            
+            // Защита от undefined
+            const amount = card.value || 0; 
+            balance += amount;
             document.getElementById('balance').innerText = balance;
             
             document.getElementById('modal-title').innerText = `🎲 ШАНС: ${card.title}`;
-            document.getElementById('modal-text').innerText = card.text + ` (${card.money !== 0 ? card.money : 0} ₽)`;
+            document.getElementById('modal-text').innerText = card.text + ` (${formatAmount(amount)})`;
             document.getElementById('event-modal').style.display = 'block';
 
-            logDiv.innerHTML += `• Клетка ${index+1} [Шанс]: ${card.money} ₽<br>`;
+            logDiv.innerHTML += `• Клетка ${index+1} [Шанс]: ${formatAmount(amount)}<br>`;
             logDiv.scrollTop = logDiv.scrollHeight;
         }
     }
@@ -525,7 +558,9 @@
         const answersDiv = document.getElementById('op-answers');
         answersDiv.innerHTML = "";
 
-        q.options.forEach(opt => {
+        const randomizedOptions = shuffleArray(q.options);
+
+        randomizedOptions.forEach(opt => {
             const btn = document.createElement('button');
             btn.className = 'modal-btn';
             btn.innerText = opt.text;
@@ -538,28 +573,40 @@
 
     function handleOperatorAnswer(option) {
         document.getElementById('operator-modal').style.display = 'none';
-        balance += option.penalty;
+        
+        // Защита от undefined
+        const amount = option.value || 0;
+        balance += amount;
         document.getElementById('balance').innerText = balance;
 
-        document.getElementById('modal-title').innerText = option.correct ? "✅ Премия за чат" : "❌ Ошибка в чате";
-        document.getElementById('modal-text').innerText = (option.correct ? "Банк выдал премию за отличную консультацию." : "Банк оштрафовал за неверную подсказку клиенту.") + ` (${option.penalty} ₽)`;
+        document.getElementById('modal-title').innerText = option.correct ? "✅ Верный совет" : "❌ Финансовая ошибка";
+        document.getElementById('modal-text').innerText = (option.correct ? "Ты помог пользователю сохранить деньги. Начислен кэшбэк." : "Неверный совет привел к потере средств на карте.") + ` (${formatAmount(amount)}) `;
         document.getElementById('event-modal').style.display = 'block';
 
-        logDiv.innerHTML += `• Поддержка [${option.correct ? 'Успех' : 'Провал'}]: ${option.penalty} ₽<br>`;
+        logDiv.innerHTML += `• Чат поддержки: ${formatAmount(amount)}<br>`;
         logDiv.scrollTop = logDiv.scrollHeight;
 
         currentOpQuestion = (currentOpQuestion + 1) % operatorQuestions.length;
     }
 
     function launchQuizGame() {
-        const q = quizQuestions[currentQuizQuestion];
-        document.getElementById('quiz-category').innerText = `Категория: ${q.category}`;
+        const currentTileCategory = boardData[currentPos].category;
+        const availableQuestions = quizQuestions.filter(q => q.category === currentTileCategory);
+        
+        const q = availableQuestions.length > 0 
+            ? availableQuestions[Math.floor(Math.random() * availableQuestions.length)]
+            : quizQuestions[currentQuizQuestion];
+
+        let displayCategory = q.category.replace('_', ' ').toUpperCase();
+        document.getElementById('quiz-category').innerText = `Категория: ${displayCategory}`;
         document.getElementById('quiz-question').innerText = q.text;
         
         const answersDiv = document.getElementById('quiz-answers');
         answersDiv.innerHTML = "";
 
-        q.options.forEach(opt => {
+        const randomizedOptions = shuffleArray(q.options);
+
+        randomizedOptions.forEach(opt => {
             const btn = document.createElement('button');
             btn.className = 'modal-btn';
             btn.innerText = opt.text;
@@ -572,14 +619,17 @@
 
     function handleQuizAnswer(option) {
         document.getElementById('quiz-modal').style.display = 'none';
-        balance += option.money;
+        
+        // Защита от undefined
+        const amount = option.value || 0;
+        balance += amount;
         document.getElementById('balance').innerText = balance;
 
-        document.getElementById('modal-title').innerText = option.correct ? "✅ Верно!" : "❌ Ошибка";
-        document.getElementById('modal-text').innerText = (option.correct ? "Отличные знания! Получен доход." : "Ответ неверный. Финансовые потери.") + ` (${option.money} ₽)`;
+        document.getElementById('modal-title').innerText = option.correct ? "✅ Безопасное решение!" : "❌ Опасная ситуация";
+        document.getElementById('modal-text').innerText = (option.correct ? "Правильно. Твои деньги под надежной защитой." : "Этот выбор открывает доступ мошенникам к счету. Списаны деньги.") + ` (${formatAmount(amount)})`;
         document.getElementById('event-modal').style.display = 'block';
 
-        logDiv.innerHTML += `• Викторина [${option.correct ? 'Правильно' : 'Ошибка'}]: ${option.money} ₽<br>`;
+        logDiv.innerHTML += `• Викторина: ${formatAmount(amount)}<br>`;
         logDiv.scrollTop = logDiv.scrollHeight;
 
         currentQuizQuestion = (currentQuizQuestion + 1) % quizQuestions.length;
@@ -590,20 +640,22 @@
         const diceBtn = document.getElementById('dice-btn');
 
         if (balance <= 1000) {
-            alert(`ИГРА ОКОНЧЕНА! Ваш баланс опустился до ${balance} ₽. Минимальный лимит — 1000 ₽. Вы проиграли.`);
+            alert(`ИГРА ОКОНЧЕНА! Баланс опустился до ${balance} ₽. Карту заблокировала система безопасности из-за подозрительных действий. Вы проиграли.`);
             location.reload();
             return;
         }
 
         if (currentPos === tilesCount - 1) {
             diceBtn.innerText = "Победа!";
-            alert(`Поздравляем! Вы дошли до финиша с результатом ${balance} ₽.`);
+            alert(`Поздравляем! Ты успешно прошел весь маршрут FinRoute Pro. Финальный баланс: ${balance} ₽.`);
         } else {
             diceBtn.disabled = false;
         }
     }
 
+    generateRandomBoard();
     createBoard();
+    window.addEventListener('resize', () => movePlayer(currentPos));
 </script>
 
 </body>
